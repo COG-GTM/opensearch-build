@@ -53,7 +53,7 @@ eval "$(pyenv init - bash)"
 `pyenv install` compiles Python from source, so install the [Python build dependencies](https://github.com/pyenv/pyenv/wiki#suggested-build-environment) first. On Ubuntu/Debian:
 
 ```
-sudo apt-get install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+sudo apt-get update && sudo apt-get install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 ```
 
 #### Python 3.9
