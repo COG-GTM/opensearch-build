@@ -42,6 +42,20 @@ Use pyenv to manage multiple versions of Python. This can be installed with [pye
 curl -L https://github.com/pyenv/pyenv-installer/raw/master/bin/pyenv-installer | bash
 ```
 
+The installer does not put `pyenv` on your `PATH`. Add the lines it prints to your shell startup file (for bash, `~/.bashrc`) and open a new shell:
+
+```
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - bash)"
+```
+
+`pyenv install` compiles Python from source, so install the [Python build dependencies](https://github.com/pyenv/pyenv/wiki#suggested-build-environment) first. On Ubuntu/Debian:
+
+```
+sudo apt-get update && sudo apt-get install -y build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
+```
+
 #### Python 3.9
 
 Python projects in this repository use Python 3.9. See the [Python Beginners Guide](https://wiki.python.org/python/BeginnersGuide.html) if you have never worked with the language.
@@ -105,6 +119,8 @@ This project uses [pytest](https://docs.pytest.org/en/) to ensure Python code qu
 $ pipenv run pytest
 2 passed in 02s
 ```
+
+`./gradlew test` runs the Jenkins pipeline tests and needs JDK 17 (see [Jenkins Pipelines and Shared Libraries](#jenkins-pipelines-and-shared-libraries)).
 
 ```
 $ ./gradlew test
