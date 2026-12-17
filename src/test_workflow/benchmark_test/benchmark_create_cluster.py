@@ -14,11 +14,11 @@ from contextlib import contextmanager
 from typing import Any, Dict, Generator, Union
 
 import requests
-from requests.auth import HTTPBasicAuth
 from retry.api import retry_call  # type: ignore
 
 from manifests.build_manifest import BuildManifest
 from manifests.bundle_manifest import BundleManifest
+from system.oidc_auth import OidcBearerAuth
 from test_workflow.benchmark_test.benchmark_args import BenchmarkArgs
 from test_workflow.benchmark_test.benchmark_test_cluster import BenchmarkTestCluster
 from test_workflow.integ_test.utils import get_password
@@ -211,7 +211,7 @@ class BenchmarkCreateCluster(BenchmarkTestCluster):
         protocol = "http://" if self.args.insecure else "https://"
         request_args: Dict[str, Any] = {"url": "".join([protocol, self.endpoint, path])}
         if not self.args.insecure:
-            request_args["auth"] = HTTPBasicAuth(self.args.username, self.password)
+            request_args["auth"] = OidcBearerAuth()
             request_args["verify"] = False
         return request_args
 

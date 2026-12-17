@@ -9,8 +9,6 @@ import os
 import unittest
 from unittest.mock import MagicMock, Mock, patch
 
-from requests.auth import HTTPBasicAuth
-
 from manifests.bundle_manifest import BundleManifest
 from test_workflow.perf_test.perf_test_cluster import PerfTestCluster
 from test_workflow.perf_test.perf_test_cluster_config import PerfTestClusterConfig
@@ -40,11 +38,12 @@ class TestPerfTestCluster(unittest.TestCase):
                         self.assertEqual(mock_check_call.call_count, 1)
 
     @patch("requests.get")
-    def test_get_service_response(self, mock_requests_get: Mock) -> None:
+    @patch("test_workflow.perf_test.perf_test_cluster.OidcBearerAuth")
+    def test_get_service_response(self, mock_oidc_auth: Mock, mock_requests_get: Mock) -> None:
         self.perf_test_cluster.is_endpoint_public = True
         self.perf_test_cluster.cluster_endpoint_with_port = ''
         self.perf_test_cluster.wait_for_processing()
-        mock_requests_get.assert_called_with(url='/_cluster/health', verify=False, auth=HTTPBasicAuth('admin', 'myStrongPassword123!'))
+        mock_requests_get.assert_called_with(url='/_cluster/health', verify=False, auth=mock_oidc_auth.return_value)
 
     def test_endpoint(self) -> None:
         self.assertEqual(self.perf_test_cluster.endpoint_with_port, None)

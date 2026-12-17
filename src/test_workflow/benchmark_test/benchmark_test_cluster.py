@@ -11,9 +11,9 @@ import logging
 import subprocess
 
 import requests
-from requests.auth import HTTPBasicAuth
 from retry.api import retry_call  # type: ignore
 
+from system.oidc_auth import OidcBearerAuth
 from test_workflow.benchmark_test.benchmark_args import BenchmarkArgs
 from test_workflow.integ_test.utils import get_password
 
@@ -72,6 +72,6 @@ class BenchmarkTestCluster:
         logging.info("Waiting for domain ******* to be up")
         protocol = "http://" if self.args.insecure else "https://"
         url = "".join([protocol, self.endpoint, "/_cluster/health"])
-        request_args = {"url": url} if self.args.insecure else {"url": url, "auth": HTTPBasicAuth(self.args.username, self.password),  # type: ignore
+        request_args = {"url": url} if self.args.insecure else {"url": url, "auth": OidcBearerAuth(),  # type: ignore
                                                                 "verify": False}  # type: ignore
         retry_call(requests.get, fkwargs=request_args, tries=tries, delay=delay, backoff=backoff)

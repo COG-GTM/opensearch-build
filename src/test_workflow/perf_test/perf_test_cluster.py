@@ -15,11 +15,10 @@ from contextlib import contextmanager
 from typing import Any, Generator, List
 
 import requests
-import semver
-from requests.auth import HTTPBasicAuth
 from retry.api import retry_call  # type: ignore
 
 from manifests.bundle_manifest import BundleManifest
+from system.oidc_auth import OidcBearerAuth
 from test_workflow.integ_test.service import Service
 from test_workflow.perf_test.perf_test_cluster_config import PerfTestClusterConfig
 from test_workflow.test_cluster import TestCluster
@@ -109,16 +108,11 @@ class PerfTestCluster(TestCluster):
         return []
 
     def wait_for_processing(self, tries: int = 3, delay: int = 15, backoff: int = 2) -> None:
-        password = 'admin'
-        if self.manifest:
-            if semver.compare(self.manifest.build.version, '2.12.0') != -1:
-                password = 'myStrongPassword123!'
-
         # Should be invoked only if the endpoint is public.
         assert self.is_endpoint_public, "wait_for_processing should be invoked only when cluster is public"
         logging.info("Waiting for domain to be up")
         url = "".join([self.endpoint_with_port, "/_cluster/health"])
-        retry_call(requests.get, fkwargs={"url": url, "auth": HTTPBasicAuth('admin', password), "verify": False},
+        retry_call(requests.get, fkwargs={"url": url, "auth": OidcBearerAuth(), "verify": False},
                    tries=tries, delay=delay, backoff=backoff)
 
     @abc.abstractmethod

@@ -8,6 +8,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from system.oidc_auth import OidcBearerAuth
 from validation_workflow.api_request import ApiTest
 
 
@@ -22,7 +23,8 @@ class TestApiTest(unittest.TestCase):
         status_code, response_text = api_test.api_get()
         self.assertEqual(status_code, 200)
         self.assertEqual(response_text, '{"key": "value"}')
-        mock_get.assert_called_once_with(request_url, headers={'Authorization': 'Basic YWRtaW46bXlTdHJvbmdQYXNzd29yZDEyMyE=', 'Accept': '*/*', 'Content-Type': 'application/json'}, verify=False)
+        self.assertIsInstance(api_test.auth, OidcBearerAuth)
+        mock_get.assert_called_once_with(request_url, headers={'Accept': '*/*', 'Content-Type': 'application/json'}, auth=api_test.auth, verify=False)
 
     @patch('validation_workflow.api_request.requests.get')
     def test_api_get(self, mock_get: Mock) -> None:
@@ -33,7 +35,8 @@ class TestApiTest(unittest.TestCase):
         status_code, response_text = api_test.api_get()
         self.assertEqual(status_code, 200)
         self.assertEqual(response_text, '{"key": "value"}')
-        mock_get.assert_called_once_with(request_url, headers={'Authorization': 'Basic YWRtaW46YWRtaW4=', 'Accept': '*/*', 'Content-Type': 'application/json'}, verify=False)
+        self.assertIsInstance(api_test.auth, OidcBearerAuth)
+        mock_get.assert_called_once_with(request_url, headers={'Accept': '*/*', 'Content-Type': 'application/json'}, auth=api_test.auth, verify=False)
 
 
 if __name__ == '__main__':

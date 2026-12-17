@@ -51,7 +51,7 @@ class TestBenchmarkTestCluster(unittest.TestCase):
 
     @patch("subprocess.run")
     @patch("requests.get")
-    @patch('test_workflow.benchmark_test.benchmark_test_cluster.HTTPBasicAuth')
+    @patch('test_workflow.benchmark_test.benchmark_test_cluster.OidcBearerAuth')
     def test_endpoint_with_security(self, mock_http_auth: Mock, mock_requests_get: Mock, mock_subprocess_run: Mock) -> None:
         mock_result = MagicMock()
         mock_result.stdout = '''
