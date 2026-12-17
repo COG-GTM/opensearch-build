@@ -36,7 +36,7 @@ class ValidateRpm(Validation, DownloadUtils):
                     installed_plugins_list = os.listdir(os.path.join(os.sep, "usr", "share", "opensearch", "plugins"))
                     self.install_native_plugin(os.path.join(os.sep, "usr", "share", "opensearch"), installed_plugins_list)
 
-        except:
+        except Exception:
             raise Exception('Failed to install Opensearch')
         return True
 
@@ -50,7 +50,7 @@ class ValidateRpm(Validation, DownloadUtils):
                 else:
                     logging.info(stderr)
 
-        except:
+        except Exception:
             raise Exception('Failed to Start Cluster')
         return True
 

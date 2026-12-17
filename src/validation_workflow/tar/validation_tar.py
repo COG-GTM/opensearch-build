@@ -34,9 +34,9 @@ class ValidateTar(Validation, DownloadUtils):
                     if self.args.skip_core_plugins is None or self.args.skip_core_plugins:
                         installed_plugins_list = os.listdir(os.path.join(self.tmp_dir.path, "opensearch", "plugins"))
                         self.install_native_plugin(os.path.join(self.tmp_dir.path, "opensearch"), installed_plugins_list)
-                except:
+                except Exception:
                     return False
-        except:
+        except Exception:
             raise Exception('Failed to install Opensearch')
         return True
 
@@ -46,7 +46,7 @@ class ValidateTar(Validation, DownloadUtils):
             if ("opensearch-dashboards" in self.args.projects):
                 self.osd_process.start(os.path.join(str(self.tmp_dir.path), "opensearch-dashboards", "bin", "opensearch-dashboards"), ".")
             logging.info('Started cluster')
-        except:
+        except Exception:
             raise Exception('Failed to Start Cluster')
         return True
 
@@ -69,6 +69,6 @@ class ValidateTar(Validation, DownloadUtils):
             self.os_process.terminate()
             if ("opensearch-dashboards" in self.args.projects):
                 self.osd_process.terminate()
-        except:
+        except Exception:
             raise Exception('Failed to terminate the processes that started OpenSearch and OpenSearch-Dashboards')
         return True

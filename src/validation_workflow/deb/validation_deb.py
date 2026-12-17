@@ -30,7 +30,7 @@ class ValidateDeb(Validation, DownloadUtils):
                 if self.args.skip_core_plugins is None or self.args.skip_core_plugins:
                     installed_plugins_list = os.listdir(os.path.join(os.sep, "usr", "share", "opensearch", "plugins"))
                     self.install_native_plugin(os.path.join(os.sep, "usr", "share", "opensearch"), installed_plugins_list)
-        except:
+        except Exception:
             raise Exception("Failed to install OpenSearch/OpenSearch-Dashboards")
         return True
 
@@ -40,7 +40,7 @@ class ValidateDeb(Validation, DownloadUtils):
                 execute(f'sudo systemctl enable {project}', ".")
                 execute(f'sudo systemctl start {project}', ".")
                 execute(f'sudo systemctl status {project}', ".")
-        except:
+        except Exception:
             raise Exception('Failed to Start Cluster')
         return True
 

@@ -29,6 +29,6 @@ def find_build_root(base_url: str, platform: str, architecture: str, product_nam
             with urllib.request.urlopen(manifest_url):
                 # OK we could access the manifest, return the url
                 return distribution_url
-        except:
+        except Exception:
             logging.info(f"No build manifest found at {manifest_url}")
     raise DistributionNotFound(possible_urls)

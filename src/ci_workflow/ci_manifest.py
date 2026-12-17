@@ -20,7 +20,7 @@ class CiManifest(ABC):
     def check(self) -> None:
         try:
             self.__check__()
-        except:
+        except Exception:
             logging.error("CI Manifest check failed")
             raise
 
