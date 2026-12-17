@@ -99,7 +99,6 @@ class Service(abc.ABC):
         response = self.get_service_response()
         logging.info(f"{response.status_code}: {response.text}")
 
-        # TODO: https://github.com/opensearch-project/opensearch-build/issues/1217
         if response.status_code == 200 and self.check_service_response_text(response.text):
             logging.info("Service is available")
             return True

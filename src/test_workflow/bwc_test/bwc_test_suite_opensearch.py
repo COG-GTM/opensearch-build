@@ -33,7 +33,6 @@ class BwcTestSuiteOpenSearch(BwcTestSuite):
             manifest
         )
 
-    # TODO: enable OpenSearch scripts to accept more arguments
     def get_cmd(self, script: str, security: bool, manifest_build_location: str) -> str:
         return script
 
