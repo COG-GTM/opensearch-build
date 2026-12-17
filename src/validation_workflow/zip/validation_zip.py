@@ -32,7 +32,7 @@ class ValidateZip(Validation, DownloadUtils):
                 if self.args.skip_core_plugins is None or self.args.skip_core_plugins:
                     installed_plugins_list = os.listdir(os.path.join(self.tmp_dir.path, f"opensearch-{self.args.version}", "plugins"))
                     self.install_native_plugin(os.path.join(self.tmp_dir.path, f"opensearch-{self.args.version}"), installed_plugins_list)
-        except:
+        except Exception:
             raise Exception("Failed to install OpenSearch/OpenSearch-Dashboards")
         return True
 
@@ -43,7 +43,7 @@ class ValidateZip(Validation, DownloadUtils):
             if "opensearch-dashboards" in self.args.projects:
                 self.osd_process.start(".\\bin\\opensearch-dashboards.bat", os.path.join(self.tmp_dir.path, f"opensearch-dashboards-{self.args.version}"), False)
             logging.info("Starting cluster")
-        except:
+        except Exception:
             raise Exception('Failed to Start Cluster')
         return True
 
@@ -66,6 +66,6 @@ class ValidateZip(Validation, DownloadUtils):
             self.os_process.terminate()
             if ("opensearch-dashboards" in self.args.projects):
                 self.osd_process.terminate()
-        except:
+        except Exception:
             raise Exception('Failed to terminate the processes that started OpenSearch and OpenSearch-Dashboards')
         return True
