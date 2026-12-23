@@ -10,8 +10,8 @@ import os
 import subprocess
 
 import requests
-import semver
 import yaml
+from packaging.version import Version
 from requests.models import Response
 
 from system.os import current_platform
@@ -61,7 +61,7 @@ class ServiceOpenSearchDashboards(Service):
         # Since 3.3.0, OSD core introduced experience modal and welcome screen
         # https://github.com/opensearch-project/OpenSearch-Dashboards/pull/10607
         # Will disable it during the test only for version >= 3.3.0
-        if semver.Version.parse(self.version).compare(semver.Version.parse("3.3.0")) >= 0:
+        if Version(self.version.replace("-SNAPSHOT", ".dev0")) >= Version("3.3.0"):
             logging.info("Additional Config: 'home.disableWelcomeScreen: true'")
             self.additional_config["home.disableWelcomeScreen"] = 'true'
             logging.info("Additional Config: 'home.disableExperienceModal: true'")
