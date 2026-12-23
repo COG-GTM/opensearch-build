@@ -18,6 +18,22 @@ class TestUtils(unittest.TestCase):
         self.assertEqual("YWRtaW4=", get_password("2.11.1", True))
         self.assertEqual("bXlTdHJvbmdQYXNzd29yZDEyMyE=", get_password("2.12.0", True))
 
+    def test_strong_password_pre_release(self) -> None:
+        self.assertEqual("admin", get_password("2.11.1-SNAPSHOT"))
+        self.assertEqual("admin", get_password("2.12.0-SNAPSHOT"))
+        self.assertEqual("admin", get_password("2.12.0-rc1"))
+        self.assertEqual("admin", get_password("2.12.0-1"))
+        self.assertEqual("admin", get_password("2.12.0-custom"))
+        self.assertEqual("myStrongPassword123!", get_password("2.12.1-SNAPSHOT"))
+        self.assertEqual("myStrongPassword123!", get_password("3.0.0-alpha1"))
+        self.assertEqual("myStrongPassword123!", get_password("3.0.0-custom"))
+        self.assertEqual("myStrongPassword123!", get_password("3.0.0-alpha1-SNAPSHOT"))
+
+    def test_strong_password_invalid_version(self) -> None:
+        for version in ["2.12.0-$(id)", "2.12.0-rc1;id", "2.12.0+a|id"]:
+            with self.assertRaises(ValueError):
+                get_password(version)
+
     def test_str_to_base64(self) -> None:
         value = "admin"
         result = base64.b64encode(value.encode("utf-8")).decode("utf-8")
