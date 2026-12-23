@@ -22,8 +22,11 @@ class TestUtils(unittest.TestCase):
         self.assertEqual("admin", get_password("2.11.1-SNAPSHOT"))
         self.assertEqual("admin", get_password("2.12.0-SNAPSHOT"))
         self.assertEqual("admin", get_password("2.12.0-rc1"))
+        self.assertEqual("admin", get_password("2.12.0-1"))
+        self.assertEqual("admin", get_password("2.12.0-custom"))
         self.assertEqual("myStrongPassword123!", get_password("2.12.1-SNAPSHOT"))
         self.assertEqual("myStrongPassword123!", get_password("3.0.0-alpha1"))
+        self.assertEqual("myStrongPassword123!", get_password("3.0.0-custom"))
         self.assertEqual("myStrongPassword123!", get_password("3.0.0-alpha1-SNAPSHOT"))
 
     def test_str_to_base64(self) -> None:

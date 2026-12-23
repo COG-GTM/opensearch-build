@@ -7,6 +7,7 @@
 
 import logging
 import os
+import re
 import subprocess
 
 import requests
@@ -61,7 +62,7 @@ class ServiceOpenSearchDashboards(Service):
         # Since 3.3.0, OSD core introduced experience modal and welcome screen
         # https://github.com/opensearch-project/OpenSearch-Dashboards/pull/10607
         # Will disable it during the test only for version >= 3.3.0
-        if Version(self.version.replace("-SNAPSHOT", ".dev0")) >= Version("3.3.0"):
+        if Version(re.sub("-.*", ".dev0", self.version)) >= Version("3.3.0"):
             logging.info("Additional Config: 'home.disableWelcomeScreen: true'")
             self.additional_config["home.disableWelcomeScreen"] = 'true'
             logging.info("Additional Config: 'home.disableExperienceModal: true'")

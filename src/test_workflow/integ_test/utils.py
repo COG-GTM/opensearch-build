@@ -6,6 +6,7 @@
 # compatible open source license.
 
 import base64
+import re
 
 from packaging.version import Version
 
@@ -16,5 +17,5 @@ def str_to_base64(value: str) -> str:
 
 def get_password(version: str, convert_to_base64: bool = False) -> str:
     # Starting in 2.12.0, demo configuration setup script requires a strong password
-    password = "myStrongPassword123!" if Version(version.replace("-SNAPSHOT", ".dev0")) >= Version("2.12.0") else "admin"
+    password = "myStrongPassword123!" if Version(re.sub("-.*", ".dev0", version)) >= Version("2.12.0") else "admin"
     return str_to_base64(password) if convert_to_base64 else password
